@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    :root {
+  --primary-color: #2b2d42;
+  --accent-color: #ef233c;
+  --bg-color: #edf2f4;
+  --text-color: #2b2d42;
+  --radius: 1rem;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ---------------- Profile Card ---------------- */
+.profile-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  padding: 2rem;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.profile-card header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent-color);
+}
+
+p[data-testid="test-user-bio"] {
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.current-time {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* ---------------- Social Links ---------------- */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: var(--accent-color);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  color: var(--primary-color);
+  outline: 2px solid var(--accent-color);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* ---------------- Hobbies & Dislikes ---------------- */
+section {
+  width: 100%;
+  max-width: 500px;
+}
+
+section h3 {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+ul[data-testid="test-user-hobbies"],
+ul[data-testid="test-user-dislikes"] {
+  list-style: disc;
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ---------------- Desktop Layout ---------------- */
+@media (min-width: 768px) {
+  .profile-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2rem;
+  }
+
+  .avatar {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .avatar img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .profile-content {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  p[data-testid="test-user-bio"],
+  .current-time,
+  .social-links {
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* ---------------- Extra Large Screens ---------------- */
+@media (min-width: 1200px) {
+  .profile-card {
+    max-width: 1000px;
+    padding: 3rem;
+    gap: 3rem;
+  }
+
+  .avatar img {
+    width: 200px;
+    height: 200px;
+  }
+
+  p[data-testid="test-user-bio"] {
+    font-size: 1.1rem;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <article class="profile-card" data-testid="test-profile-card">
+  <figure class="avatar">
+    <img
+      src="https://ik.imagekit.io/3dabbwq1m/1702941079061.jpg?updatedAt=1760706292346"
+      alt="Profile picture of Chiemela Ihechituru"
+      data-testid="test-user-avatar"
+    />
+  </figure>
+
+  <div class="profile-content">
+    <header>
+      <h2 data-testid="test-user-name" aria-label="User name">Chiemela Ihechituru</h2>
+    </header>
+
+    <p data-testid="test-user-bio">
+      Front-end developer passionate about accessible web experiences and
+      clean design systems.
+    </p>
+
+    <p class="current-time">
+      <strong>Current Time (ms):</strong>
+      <span data-testid="test-user-time"></span>
+    </p>
+
+    <nav aria-label="Social Links">
+      <ul class="social-links" data-testid="test-user-social-links">
+        <li>
+          <a
+            href="https://twitter.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-twitter"
+          >Twitter</a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-github"
+          >GitHub</a>
+        </li>
+        <li>
+          <a
+            href="https://linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-linkedin"
+          >LinkedIn</a>
+        </li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="hobbies-title">
+      <h3 id="hobbies-title">Hobbies</h3>
+      <ul data-testid="test-user-hobbies">
+        <li>Coding</li>
+        <li>Photography</li>
+        <li>Traveling</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="dislikes-title">
+      <h3 id="dislikes-title">Dislikes</h3>
+      <ul data-testid="test-user-dislikes">
+        <li>Procrastination</li>
+        <li>Slow internet</li>
+        <li>Cluttered UI</li>
+      </ul>
+    </section>
+  </div>
+</article>
+
+
+<script>
+      const timeEl = document.querySelector('[data-testid="test-user-time"]');
+function updateTime() {
+  timeEl.textContent = Date.now();
+}
+updateTime(); // Initial call
+setInterval(updateTime, 1000); // Update every second
+      
+    </script>
+</body>
+
+</html>
