@@ -64,4 +64,55 @@ The goal of this project is to build a **Profile Card** that:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/<your-username>/accessible-profile-card.git
+   git clone https://github.com/casmircodes/stage-zero.git
+
+
+2. Navigate into the project folder:
+
+cd stage-zero
+
+
+3. Open index.html in your browser or start a simple local server:
+
+npx serve
+
+or
+
+python -m http.server
+
+
+
+---
+
+✅ Acceptance Criteria Checklist
+
+[x] All required data-testid attributes present
+
+[x] Current time displays accurate Date.now() in milliseconds
+
+[x] Avatar renders with alt text and correct data-testid
+
+[x] Social links open in new tab with security attributes
+
+[x] Separate, accessible lists for hobbies and dislikes
+
+[x] Semantic HTML and responsive layout verified
+
+[x] Keyboard navigation and visible focus states confirmed
+
+
+---
+
+🧑‍💻 Author
+
+Chiemela Casmir Ihechituru
+Frontend Developer
+📧 chiemelaihechituru@gmail.com
+
+
+
+---
+
+🪪 License
+
+This project is licensed under the MIT License — feel free to use, modify, and share.
